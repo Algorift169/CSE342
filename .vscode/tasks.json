@@ -1,0 +1,26 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile All Java Files",
+            "type": "shell",
+            "command": "New-Item -ItemType Directory -Force -Path 'israfil/build' | Out-Null; $files = @(Get-ChildItem 'israfil/src' -Recurse -Filter '*.java' | ForEach-Object { $_.FullName }); if ($files.Count -eq 0) { Write-Error 'No Java files found'; exit 1 }; javac -encoding UTF-8 -d 'israfil/build' $files; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": [
+                        "-NoProfile",
+                        "-Command"
+                    ]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$javac"
+        }
+    ]
+}

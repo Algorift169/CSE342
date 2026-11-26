@@ -1,3 +1,23 @@
+
 {
-    "java.debug.settings.onBuildFailureProceed": true
+    "java.project.sourcePaths": [
+        "israfil/src"
+    ],
+    "java.project.outputPath": "israfil/build",
+    "java.project.referencedLibraries": [
+        "israfil/lib/**/*.jar"
+    ],
+    "java.debug.settings.onBuildFailureProceed": false,
+
+    "code-runner.runInTerminal": true,
+    "code-runner.fileDirectoryAsCwd": false,
+    "code-runner.saveFileBeforeRun": true,
+
+    "code-runner.executorMap": {
+        "java": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$workspaceRoot/.vscode/run-java.ps1\" -Source \"$fullFileName\""
+    },
+
+    "files.exclude": {
+        "**/*.class": true
+    }
 }
